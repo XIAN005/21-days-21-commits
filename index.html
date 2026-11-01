@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 jours, 21 commits</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟩</text></svg>">
+<style>
+:root{--bg:#ebedf0;--ink:#0d2a14;--card:#fff;--mut:#4d5b52;--blue:#0969da;--c0:#40c463;--t0:#0b1f10;--c1:#30a14e;--t1:#04150a;--c2:#216e39;--t2:#fff;--pu:#8250df;--put:#fff;--hl:#9be9a8;--hlt:#0d2a14;--acc:#40c463;--acct:#04150a;--stp:#216e39;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--ink:#e6edf3;--card:#161b22;--mut:#9aa7b0;--blue:#4493f8;--c0:#006d32;--t0:#fff;--c1:#26a641;--t1:#04150a;--c2:#39d353;--t2:#04150a;--pu:#a371f7;--put:#0d1117;--hl:#0e4429;--hlt:#e6edf3;--acc:#26a641;--acct:#04150a;--stp:#39d353;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--ink:#e6edf3;--card:#161b22;--mut:#9aa7b0;--blue:#4493f8;--c0:#006d32;--t0:#fff;--c1:#26a641;--t1:#04150a;--c2:#39d353;--t2:#04150a;--pu:#a371f7;--put:#0d1117;--hl:#0e4429;--hlt:#e6edf3;--acc:#26a641;--acct:#04150a;--stp:#39d353;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:22px 14px 70px;
+ background-image:radial-gradient(var(--ink) 1px,transparent 1.4px);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.93;z-index:-1}
+main{max-width:760px;margin:0 auto}
+a{color:var(--ink)}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--hl);color:var(--hlt);border-radius:5px;padding:1px 6px}
+h1{font:900 clamp(2.6rem,11vw,5rem)/.92 "Arial Black",Impact,"Helvetica Neue",sans-serif;margin:8px 0 12px;letter-spacing:-.04em;transform:rotate(-1.5deg)}
+h1 span{background:var(--hl);color:var(--hlt);padding:0 .12em;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:inline-block;transform:rotate(1.5deg)}
+.tag{margin:0 0 20px;font-weight:700;max-width:46ch}
+.win{display:none;background:var(--acc);color:var(--acct);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:12px;padding:12px 16px;font-weight:800;margin-bottom:18px}
+.win.on{display:block}.win .btn{margin-left:8px}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.st{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 14px;border-radius:12px;font-weight:800}
+.st b{font:900 1.8rem/1 "Arial Black",Impact,"Helvetica Neue",sans-serif;display:block}
+.st small{font-weight:700;color:var(--mut)}
+.st:nth-child(1){transform:rotate(-2deg);background:var(--acc);color:var(--acct)}.st:nth-child(1) small{color:var(--acct)}
+.st:nth-child(2){transform:rotate(1.5deg)}.st:nth-child(3){transform:rotate(-1deg)}
+.graph{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:16px;padding:14px 16px 14px}
+.gh{font:900 1rem "Arial Black",Impact,"Helvetica Neue",sans-serif;margin:0 0 2px}
+.rowl{font-weight:900;margin:14px 0 6px;font-size:.95rem}
+.rowl i{font:600 .78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut);margin-left:6px}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:560px}
+.tile{font:900 1.1rem/1 "Arial Black",Impact,"Helvetica Neue",sans-serif;aspect-ratio:1;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;padding:0;transition:transform .12s,box-shadow .12s}
+.tile{position:relative}
+.tile.lk{opacity:.45;cursor:not-allowed}
+.tile.lk::after{content:"🔒";position:absolute;right:2px;bottom:1px;font-size:.6rem}
+.tile.lk:hover{transform:none;box-shadow:3px 3px 0 var(--ink)}
+.tile.boss.lk:hover{box-shadow:inset 0 0 0 3px var(--pu),3px 3px 0 var(--ink)}
+.tile:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+.tile.boss{box-shadow:inset 0 0 0 3px var(--pu),3px 3px 0 var(--ink)}
+.tile.boss:hover{box-shadow:inset 0 0 0 3px var(--pu),5px 5px 0 var(--ink)}
+.tile.done.w0{background:var(--c0);color:var(--t0)}
+.tile.done.w1{background:var(--c1);color:var(--t1)}
+.tile.done.w2{background:var(--c2);color:var(--t2)}
+.tile.done.boss{background:var(--pu);color:var(--put);box-shadow:3px 3px 0 var(--ink)}
+.tile.done.boss:hover{box-shadow:5px 5px 0 var(--ink)}
+.tile[aria-current="true"]{outline:4px solid var(--blue);outline-offset:2px}
+.tile:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.legend{display:flex;gap:5px;align-items:center;font-weight:700;font-size:.8rem;margin-top:14px;flex-wrap:wrap}
+.lv{width:14px;height:14px;border-radius:4px;display:inline-block;border:2px solid var(--ink)}
+.lv.a{background:var(--card)}.lv.b{background:var(--c0)}.lv.c{background:var(--c1)}.lv.d{background:var(--c2)}.lv.pu{background:var(--pu);margin-left:10px}
+.panel{margin-top:26px;background:var(--card);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:16px;padding:20px 18px 22px;position:relative;overflow:hidden}
+.panel .no{font:700 .8rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut)}
+.panel h2{font:900 clamp(1.4rem,5vw,2rem)/1.1 "Arial Black",Impact,"Helvetica Neue",sans-serif;margin:4px 0 12px;letter-spacing:-.02em;padding-right:100px}
+.panel h3{font:900 1rem "Arial Black",Impact,"Helvetica Neue",sans-serif;margin:18px 0 6px}
+.panel p{margin:0;max-width:62ch}
+.cr{margin-bottom:10px}
+.cmd{background:var(--ink);color:var(--bg);border-radius:10px 10px 0 0;padding:9px 12px;font:.88rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.cmd:last-child{border-radius:10px}
+.why{border:2px solid var(--ink);border-top:0;border-radius:0;padding:8px 12px;font-size:.9rem;max-width:none}
+.why:last-child{border-radius:0 0 10px 10px}
+.why.fl{background:var(--hl);color:var(--hlt);font-size:.86rem}
+.why.fl b{font:700 .85rem ui-monospace,Menlo,monospace}
+.cp{display:block;margin:0 0 8px auto;font:700 .72rem system-ui;background:var(--hl);color:var(--hlt);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer}
+.ex{background:var(--hl);color:var(--hlt);border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font-weight:600}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.btn{font:900 1rem "Arial Black",Impact,"Helvetica Neue",sans-serif;background:var(--acc);color:var(--acct);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.o{background:var(--card);color:var(--ink);font-size:.85rem;padding:8px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.cp:focus-visible,.sm:focus-visible,.credit a:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.stamp{position:absolute;right:14px;top:14px;border:4px solid var(--stp);color:var(--stp);font:900 .9rem "Arial Black",Impact,"Helvetica Neue",sans-serif;padding:3px 9px;border-radius:8px;transform:rotate(9deg);opacity:0;pointer-events:none}
+.stamp.on{opacity:1}
+.stamp.pop{animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:rotate(-8deg) scale(2.6);opacity:0}to{transform:rotate(9deg) scale(1);opacity:1}}
+.rules{margin-top:36px;font-size:.92rem}
+.rules h3{font:900 1rem "Arial Black",Impact,"Helvetica Neue",sans-serif}
+.rules li{margin-bottom:4px}
+.foot{margin-top:22px;display:flex;gap:8px}
+.sm{font:700 .8rem system-ui;background:transparent;color:var(--mut);border:2px solid var(--mut);border-radius:8px;padding:5px 10px;cursor:pointer}
+.credit{margin:30px 0 0;font-weight:800;display:inline-block;background:var(--hl);color:var(--hlt);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:10px;padding:6px 14px;transform:rotate(-1.5deg)}
+.credit a{color:var(--hlt);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.term{border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;margin-top:6px}
+.th{display:flex;justify-content:space-between;align-items:center;background:var(--hl);color:var(--hlt);padding:5px 10px;font:700 .75rem ui-monospace,Menlo,monospace;border-bottom:3px solid var(--ink)}
+.th button{font:700 .72rem system-ui;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:1px 8px;cursor:pointer}
+.tout{background:#0d1117;color:#e6edf3;font:.84rem/1.5 ui-monospace,Menlo,monospace;padding:10px 12px;height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.tout .pr{color:#9be9a8;font-weight:700}.tout .ad{color:#7ee787}.tout .de{color:#ff7b72}.tout .ok{color:#9be9a8;font-weight:700}.tout .er{color:#ffa657}
+.tin{display:flex;gap:8px;align-items:center;background:#161b22;color:#9be9a8;border-top:3px solid var(--ink);padding:8px 12px;font:700 .9rem ui-monospace,Menlo,monospace}
+.tin input{flex:1;min-width:0;background:transparent;border:0;color:#e6edf3;font:16px ui-monospace,Menlo,monospace;outline:0}
+.tin:focus-within{box-shadow:inset 0 0 0 3px var(--blue)}
+.miss{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chip{font:600 .75rem ui-monospace,Menlo,monospace;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;background:var(--card)}
+.chip.on{background:var(--c0);color:var(--t0)}
+.zn{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-top:6px}
+.zb{border:3px solid var(--ink);border-radius:12px;padding:8px 10px;background:var(--card);font-size:.88rem}
+.zb b{display:block;font:900 .95rem "Arial Black",Impact,sans-serif}
+.zb:nth-child(1){background:var(--l0,#ebedf0)}.zb:nth-child(3){background:var(--hl);color:var(--hlt)}.zb:nth-child(5){background:var(--c0);color:var(--t0)}
+.za{align-self:center;font:700 .72rem ui-monospace,Menlo,monospace;text-align:center}
+.za::after{content:" →"}
+.zt{margin-top:10px!important;font-size:.92rem}
+.gate{display:block;margin-top:14px;font-weight:700;font-size:.9rem}
+.gate input{margin-right:6px;width:18px;height:18px;vertical-align:-3px;accent-color:var(--c1)}
+p.gate{margin:6px 0 0;color:var(--mut);font-weight:600}
+.ed{margin-top:12px;border:3px dashed var(--ink);border-radius:12px;padding:12px;background:var(--card)}
+.ed p{margin:0 0 8px;font-size:.88rem}
+.ed textarea{width:100%;font:16px ui-monospace,Menlo,monospace;background:#0d1117;color:#e6edf3;border:2px solid var(--ink);border-radius:8px;padding:8px}
+.rem{margin-top:30px}.rem h3{font:900 1rem "Arial Black",Impact,sans-serif;margin:0 0 8px}
+.rem .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rem input[type=time]{font:inherit;padding:6px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+#rmsg{font-size:.88rem;color:var(--mut);margin:8px 0 0}
+@media (max-width:560px){.zn{grid-template-columns:1fr}.za::after{content:" ↓"}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.row{gap:5px}.tile{font-size:.95rem;border-width:2px}.panel h2{padding-right:0;margin-top:34px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>21 jours,<br><span>21 commits</span></h1>
+  <p class="tag">20 minutes par jour. 1 commit poussé sur GitHub. Zéro excuse. Un jour se débloque quand le précédent est validé.</p>
+  <div class="win" id="win" role="status">21/21. Tu viens de finir le challenge. Tu es officiellement dangereux avec Git. <button class="btn o" id="winDl" type="button">Récupérer ton cheat sheet</button></div>
+  <div class="stickers" aria-live="polite">
+    <div class="st"><b id="streak">0</b><small>jours d’affilée</small></div>
+    <div class="st"><b id="count">0/21</b><small>jours validés</small></div>
+    <div class="st"><b id="pct">0%</b><small>du chemin</small></div>
+  </div>
+  <section class="graph"><h2 class="gh">Contributions du challenge</h2><div id="grid"></div><div class="legend">Moins <i class="lv a"></i><i class="lv b"></i><i class="lv c"></i><i class="lv d"></i> Plus <i class="lv pu"></i> jour boss</div></section>
+  <article class="panel" id="panel" aria-live="polite"></article>
+  <section class="rem"><h3>Rappel et partage</h3><div class="row2"><label>Heure du rappel <input type="time" id="rt" value="20:00"></label><button class="btn o" id="ics" type="button">Rappel quotidien (.ics)</button><button class="btn o" id="shr" type="button">Partager ma progression</button></div><p id="rmsg" role="status"></p></section>
+  <section class="rules">
+    <h3>Jour 0 : prépare le terrain (10 min)</h3>
+    <ul>
+      <li>Installe Git, puis <code>git config --global user.name "Ton Nom"</code> et <code>git config --global user.email "toi@mail.com"</code>.</li>
+      <li>Crée un dépôt public <code>git-journal</code> sur GitHub avec un <code>journal.md</code> : une ligne par jour sur ce que tu as appris.</li>
+      <li>Fixe une heure précise, collée à une habitude existante (après le café, avant de fermer l’ordi).</li>
+    </ul>
+    <h3>Les règles</h3>
+    <ul>
+      <li>Jour difficile : un commit dans <code>journal.md</code> suffit, la série continue.</li>
+      <li>Jamais deux jours de suite sans rien faire.</li>
+      <li>Tout au terminal, pas d’interface graphique.</li>
+      <li>Casse des choses exprès dans un dépôt de test.</li>
+    </ul>
+  </section>
+  <div class="foot">
+    <button class="sm" id="theme" type="button">Changer de thème</button>
+    <button class="sm" id="reset" type="button">Tout effacer</button>
+  </div>
+<p class="credit">Vibe coded by <a href="https://github.com/XIAN005" target="_blank" rel="noopener">XIAN005</a></p>
+</main>
+
+<script>
+// [titre, concept, commandes, exercice]
+const WEEKS=[
+{n:"Semaine 1",b:"les bases en local",d:[
+["init, status, add, commit","Git ne suit que ce que tu lui demandes. Tu travailles dans ton dossier, tu mets les fichiers prêts dans la zone de préparation avec add, puis tu les figes dans un commit : une photo de ton projet à cet instant.","git init\ngit status\ngit add journal.md\ngit commit -m \"Ajoute le journal\"","Dans un dossier test, crée journal.md, lance git status, fais ton premier commit, puis relance git status. Compare les deux sorties."],
+["log et diff","log raconte l’histoire du projet commit par commit. diff montre ce qui a changé, ligne par ligne : + pour une ligne ajoutée, - pour une ligne supprimée.","git log --oneline --graph\ngit diff\ngit diff --staged\ngit show HEAD","Modifie une ligne, lis git diff, fais add, puis relis avec --staged. Comprends pourquoi le résultat change."],
+["Bons messages de commit","Un message répond à : que fait ce commit ? Première ligne courte (environ 50 caractères), à l’impératif, puis si besoin une ligne vide et le pourquoi. Un commit = une seule idée.","git commit -m \"Corrige le calcul du total\"\ngit commit   # ouvre l'éditeur pour un message long","Fais trois petits commits séparés au lieu d’un gros, chacun avec un message qu’un inconnu comprendrait."],
+[".gitignore","Ce fichier liste ce que Git doit ignorer : dépendances, fichiers temporaires, mots de passe (.env). Crée-le avant d’ajouter les fichiers, sinon ils sont déjà suivis et il faut les retirer du suivi.","echo \".env\" >> .gitignore\necho \"node_modules/\" >> .gitignore\ngit rm --cached .env\ngit status","Crée un faux secret.env, ignore-le, et vérifie qu’il n’apparaît plus dans git status."],
+["restore et reset","restore annule les modifications d’un fichier ; avec --staged il le retire de la zone de préparation. reset --soft recule d’un commit en gardant ton travail. Attention : restore sur un fichier non commité est définitif.","git restore fichier.txt\ngit restore --staged fichier.txt\ngit reset --soft HEAD~1","Fais trois essais : annule une modif, retire un fichier après add, puis annule un commit avec reset --soft."],
+["commit --amend","amend remplace le dernier commit : parfait pour corriger une faute dans le message ou ajouter un fichier oublié. À faire seulement tant que le commit n’est pas poussé, car il change son identifiant.","git commit --amend -m \"Nouveau message\"\ngit add oubli.txt\ngit commit --amend --no-edit","Fais un commit avec une faute volontaire, corrige-la, puis regarde git log pour voir qu’il n’y a toujours qu’un commit."],
+["Boss : mini-projet","Prouve que tu enchaînes les bases : un petit projet (une page de CV, un script) construit en 5 commits, chacun avec une idée et un bon message, avec un .gitignore en place.","git log --oneline","Relis git log --oneline : il doit se lire comme une histoire. Si un message est flou, c’est qu’il faut s’entraîner encore."]]},
+{n:"Semaine 2",b:"branches et fusions",d:[
+["branch et switch","Une branche est une ligne de développement parallèle. main reste stable pendant que tu testes tes idées ailleurs. switch change de branche, switch -c en crée une. Nomme tes branches par type : feature/ pour du neuf, fix/ pour une correction, docs/ pour la documentation.","git branch\ngit switch -c ma-idee\ngit switch main\ngit branch -d ma-idee","Crée une branche, fais un commit dessus, reviens sur main et constate que le fichier modifié n’y est pas."],
+["merge","merge ramène le travail d’une branche dans une autre. Tu te places sur la branche qui reçoit (souvent main), puis tu fusionnes l’autre dedans.","git switch main\ngit merge ma-idee\ngit log --oneline --graph","Fusionne ta branche d’hier dans main, puis observe le graphe. Supprime la branche fusionnée."],
+["Premier conflit","Un conflit arrive quand deux branches modifient la même ligne. Git marque le fichier avec <<<<<<<, ======= et >>>>>>>. Tu gardes la bonne version, tu supprimes les marqueurs, puis tu commits. Rien de grave. Plusieurs fichiers peuvent être en conflit en même temps : tu les règles un par un.","git merge autre-branche\nnano fichier.txt   # supprime les marqueurs, garde la bonne version\nnano notes.txt\ngit add fichier.txt\ngit add notes.txt\ngit commit","Lance la fusion : deux fichiers sont en conflit. Ouvre chacun avec nano (une fenêtre d’édition s’ouvre sous le terminal), supprime les marqueurs, garde la bonne version, puis termine la fusion."],
+["stash","stash range tes modifications en cours dans un tiroir et te rend un dossier propre. Pratique quand tu dois changer de branche en urgence sans commiter un travail à moitié fini.","git stash\ngit stash list\ngit stash pop","Modifie un fichier, change de branche avec stash, reviens et récupère ton travail avec pop."],
+["rebase vs merge","rebase rejoue tes commits au-dessus d’une autre base : l’historique devient une ligne droite. merge garde l’histoire réelle, rebase la réécrit. Règle d’or : ne rebase jamais une branche déjà partagée.","git switch ma-branche\ngit rebase main\ngit log --oneline --graph","Refais la même situation une fois avec merge, une fois avec rebase, et compare les deux graphes."],
+["revert et reflog : réparer une erreur","Quand un mauvais commit est déjà poussé, ne réécris pas l’historique : git revert crée un nouveau commit qui annule l’ancien, ce qui est sûr pour tout le monde. Et si tu crois avoir perdu un commit, git reflog garde la trace de tous les endroits où tu es passé.","git log --oneline\ngit revert HEAD --no-edit\ngit push\ngit reflog","Annule le dernier commit avec revert, pousse le résultat, puis lis le reflog pour constater que l’ancien commit existe toujours."],
+["Boss : 3 branches","Mets tout ensemble : trois branches, deux conflits résolus, et un historique que tu peux lire sans te perdre.","git log --oneline --graph --all","Termine avec un git log --graph propre. Si c’est lisible, tu as gagné."]]},
+{n:"Semaine 3",b:"GitHub et collaboration",d:[
+["clone, remote, push, pull","Un remote est une copie de ton dépôt sur GitHub, appelée origin par défaut. push envoie tes commits, pull récupère ceux des autres, clone télécharge un dépôt entier.","git remote add origin https://github.com/TOI/git-journal.git\ngit push -u origin main\ngit pull\ngit clone https://github.com/TOI/git-journal.git","Pousse ton dépôt local sur GitHub, puis clone-le dans un autre dossier pour vérifier que tout y est."],
+["fetch vs pull","fetch télécharge les nouveautés sans toucher à ton travail ; pull = fetch + merge. fetch te laisse regarder avant de décider.","git fetch\ngit log main..origin/main --oneline\ngit merge origin/main","Modifie un fichier directement sur le site GitHub, puis fais fetch, observe la différence, et fusionne."],
+["Clé SSH","Une clé SSH remplace le mot de passe : la clé privée reste chez toi, la clé publique va chez GitHub. Ne partage jamais la clé privée (celle sans .pub).","ssh-keygen -t ed25519 -C \"toi@mail.com\"\ncat ~/.ssh/id_ed25519.pub\nssh -T git@github.com\ngit remote set-url origin git@github.com:TOI/git-journal.git","Colle la clé publique dans GitHub (Settings, SSH and GPG keys) et valide la connexion avec ssh -T."],
+["Première Pull Request","Une Pull Request propose de fusionner une branche dans une autre, avec relecture et discussion. C’est le cœur du travail d’équipe sur GitHub.","git switch -c feature/ma-pr\ngit commit -am \"Ajoute une section\"\ngit push -u origin feature/ma-pr","Ouvre la PR sur GitHub depuis ta branche vers main, relis le diff, puis fusionne avec Merge pull request."],
+["Issues et labels","Une issue décrit un bug ou une tâche. Écrire Closes #1 dans une PR ferme l’issue automatiquement quand la PR est fusionnée. Les labels (bug, docs…) aident à trier.","git switch -c fix/issue-1\ngit commit -m \"Corrige la typo (Closes #1)\"\ngit push -u origin fix/issue-1","Crée l’issue #1 avec un label, puis une PR qui la ferme, et regarde l’issue se fermer toute seule."],
+["Écrire un README.md","Le README est la vitrine du dépôt : à quoi sert le projet, comment l’installer, comment l’utiliser. Il s’écrit en Markdown : # pour un titre, - pour une liste.","# git-journal\nMon journal d'apprentissage de Git.\n\n## Utilisation\n- une ligne par jour dans journal.md","Écris le README de git-journal en 5 lignes et ajoute le lien de ta page GitHub Pages."],
+["Boss final","Le cycle complet que font les équipes tous les jours : une issue, une branche, des commits, une PR, un merge. Termine par une rétrospective dans journal.md avec tes 10 commandes préférées.","git switch -c feature/retro\ngit commit -am \"Ajoute la rétrospective\"\ngit push -u origin feature/retro\n# PR sur GitHub, puis merge","Fais le cycle sans aide. Bravo, tu viens de finir le challenge."]]}
+];
+const EX={
+"git revert HEAD --no-edit":"Crée un nouveau commit qui annule exactement les changements du commit HEAD. L’historique n’est pas réécrit : c’est la méthode sûre pour un commit déjà poussé. --no-edit garde le message proposé.",
+"git reflog":"Affiche le journal de tous les déplacements de HEAD (commits, changements de branche, resets). Même un commit « perdu » y apparaît : c’est ton filet de sécurité.",
+"git push":"Envoie tes nouveaux commits vers la branche distante déjà suivie.",
+"nano fichier.txt":"Ouvre le fichier dans l’éditeur de texte nano. Ici, une fenêtre d’édition s’ouvre sous le terminal : supprime les lignes <<<<<<<, ======= et >>>>>>> et garde la version voulue, puis enregistre.",
+"nano notes.txt":"Même chose pour le deuxième fichier en conflit : chaque fichier se règle séparément.",
+"git add notes.txt":"Indique à Git que le conflit est résolu pour notes.txt.",
+"git init":"Transforme le dossier courant en dépôt Git en créant un dossier caché .git qui stocke tout l’historique. À faire une seule fois par projet.",
+"git status":"Affiche l’état actuel : fichiers modifiés, fichiers prêts à être commités, fichiers non suivis. À taper très souvent.",
+"git add journal.md":"Place journal.md dans la zone de préparation : tu dis à Git que ce fichier fera partie du prochain commit. git add . ajoute tout le dossier.",
+"git commit -m \"Ajoute le journal\"":"Crée le commit avec tout ce qui a été préparé. L’option -m donne le message directement, entre guillemets.",
+"git log --oneline --graph":"Affiche l’historique : une ligne par commit (--oneline) avec un dessin des branches (--graph).",
+"git diff":"Montre les modifications pas encore préparées (avant add), ligne par ligne.",
+"git diff --staged":"Montre ce qui a été préparé avec add, c’est-à-dire ce qui partira dans le prochain commit.",
+"git show HEAD":"Affiche le dernier commit en détail : auteur, date, message et changements. HEAD désigne le commit où tu te trouves.",
+"git commit -m \"Corrige le calcul du total\"":"Un commit avec un message à l’impératif qui décrit une seule idée.",
+"git commit":"Sans -m, Git ouvre ton éditeur pour écrire un message sur plusieurs lignes. Enregistre et ferme pour valider. Pour une fusion, un message est déjà proposé.",
+"echo \".env\" >> .gitignore":"Ajoute la ligne .env à la fin du fichier .gitignore (et le crée s’il n’existe pas). >> ajoute à la fin, alors que > écraserait le fichier.",
+"echo \"node_modules/\" >> .gitignore":"Même principe pour le dossier node_modules/ : le slash final indique un dossier entier à ignorer.",
+"git rm --cached .env":"Retire .env du suivi de Git sans le supprimer de ton disque. Utile quand un fichier était déjà suivi avant d’être ignoré.",
+"git restore fichier.txt":"Remet fichier.txt tel qu’il était au dernier commit. Tes modifications non commitées sont perdues pour de bon.",
+"git restore --staged fichier.txt":"Retire le fichier de la zone de préparation (annule un add) mais garde tes modifications dans le fichier.",
+"git reset --soft HEAD~1":"Annule le dernier commit en gardant tes changements prêts à être recommités. HEAD~1 veut dire un commit avant l’actuel.",
+"git commit --amend -m \"Nouveau message\"":"Remplace le dernier commit par un nouveau avec ce message. À éviter si le commit est déjà poussé.",
+"git add oubli.txt":"Prépare le fichier oublié pour qu’il rejoigne le dernier commit lors de l’amend.",
+"git commit --amend --no-edit":"Refait le dernier commit en y ajoutant ce qui est préparé, sans changer son message.",
+"git log --oneline":"Liste les commits, un par ligne : identifiant court et message.",
+"git branch":"Liste les branches locales. L’étoile marque celle où tu te trouves.",
+"git switch -c ma-idee":"Crée la branche ma-idee et bascule dessus tout de suite. -c veut dire create.",
+"git switch main":"Bascule sur la branche main. Les fichiers de ton dossier changent pour correspondre à cette branche.",
+"git branch -d ma-idee":"Supprime la branche ma-idee si elle a déjà été fusionnée. Git refuse sinon, pour t’éviter de perdre du travail.",
+"git merge ma-idee":"Fusionne la branche ma-idee dans la branche où tu es. Si Git ne peut pas décider seul, il signale un conflit.",
+"git merge autre-branche":"Lance la fusion. En cas de conflit, Git s’arrête et marque les fichiers concernés.",
+"# édite le fichier, enlève les marqueurs":"Ouvre le fichier, choisis quoi garder, supprime les lignes <<<<<<<, ======= et >>>>>>>, puis enregistre.",
+"git add fichier.txt":"Indique à Git que le conflit est résolu pour ce fichier.",
+"git stash":"Met de côté toutes tes modifications non commitées et remet ton dossier propre.",
+"git stash list":"Liste ce que tu as mis de côté, du plus récent au plus ancien.",
+"git stash pop":"Récupère le dernier élément mis de côté et le retire de la liste (apply le garderait).",
+"git switch ma-branche":"Se place sur la branche à rebaser.",
+"git rebase main":"Rejoue les commits de ta branche au-dessus des derniers commits de main. Ils sont recréés avec de nouveaux identifiants.",
+"git switch -c feature/page-contact":"Crée et rejoint une branche dont le préfixe feature/ annonce du travail neuf.",
+"git switch -c fix/titre-casse":"Le préfixe fix/ annonce la correction d’un bug.",
+"git branch --list":"Affiche toutes les branches locales, pratique pour vérifier tes noms.",
+"git log --oneline --graph --all":"Même historique, mais pour toutes les branches (--all) et pas seulement celle où tu es.",
+"git remote add origin https://github.com/TOI/git-journal.git":"Déclare ton dépôt GitHub comme remote nommé origin. Remplace TOI par ton pseudo.",
+"git push -u origin main":"Envoie la branche main vers origin. -u mémorise le lien : ensuite git push et git pull suffisent.",
+"git pull":"Récupère les nouveaux commits de GitHub et les fusionne dans ta branche.",
+"git clone https://github.com/TOI/git-journal.git":"Télécharge le dépôt complet avec son historique dans un nouveau dossier et configure origin tout seul.",
+"git fetch":"Télécharge les nouveautés de GitHub sans toucher à tes fichiers. Elles sont rangées dans origin/main.",
+"git log main..origin/main --oneline":"Liste les commits présents sur GitHub mais pas encore dans ton main local.",
+"git merge origin/main":"Fusionne ce que fetch a téléchargé dans ta branche. fetch puis merge, c’est exactement pull.",
+"ssh-keygen -t ed25519 -C \"toi@mail.com\"":"Génère une paire de clés, privée et publique. -t ed25519 choisit un algorithme moderne, -C ajoute un commentaire pour t’y retrouver.",
+"cat ~/.ssh/id_ed25519.pub":"Affiche la clé publique à copier dans GitHub. Le fichier .pub est le seul à partager.",
+"ssh -T git@github.com":"Teste la connexion SSH à GitHub. Un message de bienvenue avec ton pseudo veut dire que tout marche.",
+"git remote set-url origin git@github.com:TOI/git-journal.git":"Change l’adresse de origin pour passer de HTTPS à SSH, sans refaire le dépôt.",
+"git switch -c feature/ma-pr":"Crée la branche de travail qui servira pour ta Pull Request.",
+"git commit -am \"Ajoute une section\"":"-a ajoute tous les fichiers déjà suivis qui ont changé, -m donne le message. Ne prend pas les nouveaux fichiers.",
+"git push -u origin feature/ma-pr":"Envoie la branche sur GitHub. Le site te propose alors d’ouvrir la Pull Request.",
+"git switch -c fix/issue-1":"Crée une branche dédiée à la correction de l’issue 1.",
+"git commit -m \"Corrige la typo (Closes #1)\"":"Closes #1 dans le message ferme l’issue 1 quand le travail arrive sur la branche principale.",
+"git push -u origin fix/issue-1":"Envoie la branche sur GitHub ; ouvre ensuite la PR vers main.",
+"git switch -c feature/retro":"Crée la branche pour ta rétrospective.",
+"git commit -am \"Ajoute la rétrospective\"":"Commite les modifications de journal.md avec un message clair.",
+"git push -u origin feature/retro":"Envoie la branche sur GitHub pour pouvoir ouvrir la PR.",
+"# PR sur GitHub, puis merge":"Sur le site GitHub : ouvre la Pull Request, relis-la, puis clique sur Merge pull request.",
+"# git-journal":"Un seul # en début de ligne donne le titre principal.",
+"Mon journal d'apprentissage de Git.":"Une ligne de texte normal devient un paragraphe.",
+"## Utilisation":"Deux # donnent un sous-titre.",
+"- une ligne par jour dans journal.md":"Un tiret en début de ligne crée un élément de liste."
+};
+const CHEAT=[
+["Démarrer",[
+["git config --global user.name \"Ton Nom\"","Définit ton nom, écrit dans chaque commit."],
+["git config --global user.email \"toi@mail.com\"","Définit ton e-mail, lié à tes commits."],
+["git init","Crée un dépôt Git dans le dossier courant."],
+["git clone <url>","Télécharge un dépôt complet avec son historique."]]],
+["Le cycle de base",[
+["git status","Montre les fichiers modifiés, préparés et non suivis."],
+["git add <fichier>","Prépare un fichier pour le prochain commit (git add . = tout)."],
+["git commit -m \"message\"","Crée un commit avec ce qui est préparé."],
+["git commit -am \"message\"","Prépare les fichiers déjà suivis et commite d’un coup."],
+["git diff","Montre les changements pas encore préparés."],
+["git diff --staged","Montre les changements préparés, prêts pour le commit."],
+["git log --oneline --graph --all","Historique compact de toutes les branches."],
+["git show HEAD","Détail du dernier commit."]]],
+["Ignorer des fichiers",[
+[".gitignore","Fichier qui liste ce que Git ne doit jamais suivre (.env, node_modules/)."],
+["git rm --cached <fichier>","Arrête de suivre un fichier sans le supprimer du disque."]]],
+["Annuler et corriger",[
+["git restore <fichier>","Annule les modifications non commitées (définitif)."],
+["git restore --staged <fichier>","Retire un fichier de la zone de préparation."],
+["git reset --soft HEAD~1","Annule le dernier commit en gardant les changements."],
+["git commit --amend","Corrige le dernier commit (message ou fichier oublié), s’il n’est pas poussé."],
+["git revert <commit>","Annule un commit en créant un nouveau commit : la méthode sûre pour un commit déjà poussé."],
+["git reflog","Journal de tous les déplacements de HEAD : retrouve un commit « perdu »."]]],
+["Branches et fusions",[
+["git branch","Liste les branches locales."],
+["git switch <branche>","Change de branche."],
+["git switch -c <branche>","Crée une branche et bascule dessus."],
+["git branch -d <branche>","Supprime une branche déjà fusionnée."],
+["git merge <branche>","Fusionne la branche dans celle où tu es."],
+["git rebase <base>","Rejoue tes commits sur une autre base. Jamais sur une branche partagée."],
+["git stash","Met de côté les modifications en cours."],
+["git stash list","Liste ce qui est mis de côté."],
+["git stash pop","Récupère et retire le dernier élément mis de côté."]]],
+["Résoudre un conflit",[
+["<<<<<<<  =======  >>>>>>>","Marqueurs écrits par Git dans le fichier : garde la bonne version et supprime-les."],
+["git add <fichier>","Indique que le conflit est résolu."],
+["git commit","Termine la fusion."]]],
+["GitHub",[
+["git remote add origin <url>","Relie ton dépôt local à GitHub sous le nom origin."],
+["git remote set-url origin <url>","Change l’adresse de origin (HTTPS vers SSH par exemple)."],
+["git push -u origin <branche>","Envoie la branche et mémorise le lien (ensuite : git push)."],
+["git pull","Récupère et fusionne les nouveautés (fetch + merge)."],
+["git fetch","Télécharge les nouveautés sans modifier tes fichiers."],
+["git merge origin/main","Fusionne dans ta branche ce que fetch a téléchargé."],
+["ssh-keygen -t ed25519 -C \"toi@mail.com\"","Génère une paire de clés SSH."],
+["ssh -T git@github.com","Teste la connexion SSH à GitHub."]]],
+["Pull Requests et issues",[
+["Pull Request","Demande de fusion d’une branche, avec relecture. Se crée sur GitHub après un push."],
+["Closes #1","Dans un message de commit ou une PR : ferme l’issue 1 à la fusion."],
+["Cycle complet","Issue, branche, commits, push, Pull Request, merge."]]]
+];
+const RULES=["Tape git status très souvent.","Pour annuler un commit déjà poussé, utilise revert, jamais reset.","Un commit = une idée, avec un message à l’impératif d’environ 50 caractères.","Nomme les branches par type : feature/, fix/, docs/.","Ne fais jamais amend ni rebase sur ce qui est déjà poussé et partagé.","Ne commite jamais de mot de passe ni de clé : utilise .gitignore.","Ne partage jamais ta clé SSH privée (seul le fichier .pub se partage).","Avant restore ou reset, vérifie : certaines annulations sont définitives."];
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function cheatMD(){let o="# Cheat sheet Git & GitHub\n\n> 21 jours, 21 commits\n\n";CHEAT.forEach(([t,r])=>{o+="## "+t+"\n\n| Commande | Rôle |\n|---|---|\n";r.forEach(([c,d])=>{o+="| `"+c+"` | "+d+" |\n"});o+="\n"});o+="## Règles d’or\n\n";RULES.forEach(r=>{o+="- "+r+"\n"});o+="\n---\nVibe coded by [XIAN005](https://github.com/XIAN005)\n";return o}
+function cheatHTML(){
+  let b="";CHEAT.forEach(([t,r])=>{b+="<section><h2>"+esc(t)+"</h2><table>";r.forEach(([c,d])=>{b+="<tr><td><code>"+esc(c)+"</code></td><td>"+esc(d)+"</td></tr>"});b+="</table></section>"});
+  b+="<section><h2>Règles d’or</h2><ul>"+RULES.map(r=>"<li>"+esc(r)+"</li>").join("")+"</ul></section>";
+  return '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cheat sheet Git &amp; GitHub</title><style>'
+  +'body{margin:0;padding:24px;font:14px/1.45 "Helvetica Neue",Arial,sans-serif;color:#1a1140;background:#fff}h1{font:900 2rem "Arial Black",Impact,sans-serif;margin:0 0 4px}.sub{margin:0 0 16px;color:#5a4f8a;font-weight:700}'
+  +'.cols{columns:2 340px;column-gap:16px}section{break-inside:avoid;border:3px solid #1a1140;border-radius:12px;padding:8px 12px 10px;margin:0 0 14px;box-shadow:4px 4px 0 #1a1140}h2{font:900 1rem "Arial Black",Impact,sans-serif;margin:0 0 6px;background:#ffd23f;display:inline-block;padding:1px 8px;border-radius:6px}'
+  +'table{border-collapse:collapse;width:100%}td{padding:4px 6px 4px 0;vertical-align:top;border-top:1px solid #d9d2ff}tr:first-child td{border-top:0}td:first-child{width:46%}code{font:12px ui-monospace,Menlo,monospace;background:#1a1140;color:#fff;padding:2px 6px;border-radius:5px;display:inline-block;word-break:break-word}ul{margin:0;padding-left:18px}'
+  +'button{font:900 .9rem "Arial Black",sans-serif;background:#ff4fa3;border:3px solid #1a1140;border-radius:10px;padding:8px 14px;cursor:pointer;margin-bottom:16px}@media print{.no{display:none}body{padding:0}code{background:#eee;color:#000}}.by{font-weight:700}a{color:#1a1140}'
+  +'</style></head><body><button class="no" onclick="print()">Imprimer / enregistrer en PDF</button><h1>Cheat sheet Git &amp; GitHub</h1><p class="sub">21 jours, 21 commits</p><div class="cols">'+b+'</div><p class="by">Vibe coded by <a href="https://github.com/XIAN005">XIAN005</a></p></body></html>';
+}
+function dl(name,text,type){const u=URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+const FLG={
+"-m":"message : donne le message du commit directement, entre guillemets, sans ouvrir l’éditeur.",
+"-am":"-a + -m : prépare tout seul les fichiers déjà suivis qui ont changé (a = all), puis applique le message (m). Ne prend pas les nouveaux fichiers.",
+"--amend":"amender : remplace le dernier commit au lieu d’en créer un nouveau.",
+"--no-edit":"garde le message existant, sans rouvrir l’éditeur.",
+"--oneline":"une seule ligne par commit : identifiant court et message.",
+"--graph":"dessine les branches et les fusions sous forme de graphe en texte. Ici le dessin est simplifié (une étoile par commit) ; dans ton vrai terminal, des lignes relient aussi les branches.",
+"--all":"inclut toutes les branches, pas seulement celle où tu es.",
+"--staged":"limite le résultat à ce qui est préparé (déjà passé par git add).",
+"--soft":"mode doux : annule le commit mais garde tes changements, prêts à être recommités.",
+"--cached":"agit seulement sur le suivi de Git, pas sur le fichier présent sur ton disque.",
+"-c":"create : crée la branche, puis bascule dessus.",
+"-d":"delete : supprime la branche (Git refuse si elle n’est pas fusionnée).",
+"--list":"affiche la liste de toutes les branches locales.",
+"-u":"upstream : mémorise la branche distante à suivre, pour que git push et git pull marchent ensuite sans arguments.",
+"-T":"teste la connexion sans ouvrir de terminal sur GitHub.",
+"-t":"type de clé à générer : ici ed25519.",
+"ed25519":"algorithme de chiffrement moderne et court, recommandé par GitHub.",
+"-C":"commentaire ajouté à la clé (souvent ton e-mail) pour la reconnaître plus tard.",
+">>":"redirection : ajoute le texte à la fin du fichier (un seul > écraserait tout le fichier).",
+"HEAD":"le commit où tu te trouves actuellement.",
+"HEAD~1":"le commit juste avant HEAD (HEAD~2 = deux commits avant).",
+"origin":"nom par défaut du dépôt distant, celui hébergé sur GitHub.",
+"main..origin/main":"les commits présents dans origin/main mais pas encore dans ton main."
+};
+const ALL=[];WEEKS.forEach(w=>w.d.forEach(x=>ALL.push(x)));
+const KEY="git-gud-21";let st={},cur=1;
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const p2=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+function streak(){const s=new Set(Object.values(st));const d=new Date();if(!s.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+const $=id=>document.getElementById(id);
+
+function grid(){
+  const g=$("grid");g.innerHTML="";let n=0;
+  WEEKS.forEach((w,wi)=>{
+    const l=document.createElement("div");l.className="rowl";l.innerHTML="";l.append(w.n);const i=document.createElement("i");i.textContent=w.b;l.append(i);g.append(l);
+    const r=document.createElement("div");r.className="row";
+    w.d.forEach(x=>{n++;const k=n,b=document.createElement("button");b.type="button";
+      b.className="tile"+(x[0].startsWith("Boss")?" boss":"")+(st[k]?" done":"")+" w"+wi;
+      b.textContent=k;b.title="Jour "+k+" : "+x[0]+(st[k]?" · fait le "+st[k].slice(8)+"/"+st[k].slice(5,7):"");b.setAttribute("aria-label","Jour "+k+" : "+x[0]+(st[k]?" (fait)":""));
+      if(!ULK(k)){b.disabled=true;b.classList.add("lk");b.title="Verrouillé : valide d’abord le jour "+FU()}
+      if(k===cur)b.setAttribute("aria-current","true");
+      b.onclick=()=>{cur=k;grid();panel(true)};r.append(b)});
+    g.append(r)});
+  const c=Object.keys(st).length;
+  $("count").textContent=c+"/21";$("pct").textContent=Math.round(c/21*100)+"%";$("streak").textContent=streak();
+  $("win").classList.toggle("on",c===21);
+}
+function panel(scroll,pop){
+  const x=ALL[cur-1],done=!!st[cur],p=$("panel");p.innerHTML="";
+  const mk=(t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;p.append(e);return e};
+  const s=mk("div","stamp"+(done?" on":"")+(pop?" pop":""),"COMMITÉ ✓");
+  mk("div","no","jour-"+p2(cur)+".md");
+  mk("h2",0,x[0]);
+  mk("h3",0,"Le concept");mk("p",0,x[1]);if(cur===1)zones();
+  mk("h3",0,"Les commandes, expliquées");
+  x[2].split("\n").forEach(l=>{if(!l.trim())return;const key=l.replace(/\s+#.*$/,"").trim();const r=mk("div","cr");const c=document.createElement("div");c.className="cmd";c.textContent=l;r.append(c);const w=EX[key]||EX[l];if(w){const e=document.createElement("div");e.className="why";e.textContent=w;r.append(e)}(key.match(/"[^"]*"|\S+/g)||[]).filter(t=>FLG[t]).forEach(t=>{const e=document.createElement("div"),b=document.createElement("b");e.className="why fl";b.textContent=t;e.append(b," : "+FLG[t]);r.append(e)})});
+  term(cur);mk("h3",0,"Ton exercice");mk("div","ex",x[3]);
+  if(cur===21){mk("h3",0,"Ton cheat sheet");mk("p",0,"Toutes les commandes du challenge avec leur rôle, classées par thème, à garder sous la main.");const d=mk("div","act dl");
+    const b1=document.createElement("button");b1.className="btn o";b1.type="button";b1.textContent="Télécharger (.md)";b1.onclick=()=>dl("cheat-sheet-git.md",cheatMD(),"text/markdown");
+    const b2=document.createElement("button");b2.className="btn o";b2.type="button";b2.textContent="Version imprimable / PDF";b2.onclick=()=>{const w=window.open(URL.createObjectURL(new Blob([cheatHTML()],{type:"text/html;charset=utf-8"})),"_blank");if(!w)dl("cheat-sheet-git.html",cheatHTML(),"text/html")};
+    d.append(b1,b2)}
+  const a=mk("div","act");
+  const pv=document.createElement("button");pv.className="btn o";pv.type="button";pv.textContent="← précédent";pv.disabled=cur===1;pv.onclick=()=>{cur--;grid();panel(true)};
+  const v=document.createElement("button");v.className="btn";v.type="button";v.textContent=done?"Annuler la validation":"J’ai commité aujourd’hui";
+  v.onclick=()=>{if(st[cur])delete st[cur];else st[cur]=iso(new Date());save();grid();panel(false,!!st[cur])};
+  const nx=document.createElement("button");nx.className="btn o";nx.type="button";nx.textContent="suivant →";nx.disabled=cur===21||!st[cur];nx.title=st[cur]?"":"Valide ce jour pour débloquer le suivant";nx.onclick=()=>{cur++;grid();panel(true)};
+  if(done&&st[cur+1]){v.disabled=true;v.title="Annule d’abord les jours suivants"}
+  a.append(pv,v,nx);
+  VB=v;CK=GT=null;if(!done){const lb=el("label","gate"),ck=el("input");ck.type="checkbox";ck.checked=!!PRF[cur];ck.onchange=()=>{PRF[cur]=ck.checked;gate()};lb.append(ck,"Preuve : j’ai fait mon vrai commit du jour dans journal.md et je l’ai poussé sur GitHub.");CK=ck;GT=el("p","gate");p.insertBefore(lb,a);p.insertBefore(GT,a)}gate();
+  if(scroll)p.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+$("winDl").onclick=()=>{cur=21;grid();panel(true)};
+$("reset").onclick=()=>{if(confirm("Effacer toute ta progression ?")){st={};save();cur=1;grid();panel()}};
+$("theme").onclick=()=>{const r=document.documentElement;const d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark"};
+// ===== Simulateur Git (dépôt fictif) =====
+let R,SEQ=0;const SIM={};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const H=()=>R.br[R.cur],T=()=>(R.c[H()]||{}).f||{};
+function C(m,f,p,p2){const id=Math.random().toString(16).slice(2,9);R.c[id]={id,msg:m,f:{...f},p,p2,n:++SEQ};return id}
+const cm=(m,f)=>{R.br[R.cur]=C(m,f,H()||null)};
+function anc(i){const s=new Set,k=[i];while(k.length){const x=k.pop();if(!x||s.has(x))continue;s.add(x);k.push(R.c[x].p,R.c[x].p2)}return s}
+const ign=n=>(R.w[".gitignore"]||"").split("\n").some(q=>q&&(q===n||(q.endsWith("/")&&n.startsWith(q))));
+const unt=()=>Object.keys(R.w).filter(n=>!(n in T())&&!(n in R.ix&&R.ix[n]!==null)&&!ign(n));
+function sync(){const u={};unt().forEach(n=>u[n]=R.w[n]);R.w={...T(),...u}}
+function seed(d){
+  SEQ=0;R={ini:d>1,cur:"main",br:{main:null},c:{},w:{},ix:{},stash:[],mg:null,cf:[],rem:d>=16?"https://github.com/TOI/git-journal.git":null,up:{},pu:{},ra:null,fe:false};
+  const J="# Mon journal",two=()=>{cm("Initialise",{"journal.md":J});cm("Ajoute jour 1",{"journal.md":J+"\nJour 1"});R.w={...T()}};
+  if(d==1)R.w={"journal.md":J};
+  else if(d==2){two();R.w["journal.md"]+="\nJour 2"}
+  else if(d==3){cm("Initialise",{"journal.md":"a"});R.w={"journal.md":"a\nb","notes.md":"idee"}}
+  else if(d==4){cm("Initialise",{"README.md":"# App",".env":"SECRET=123"});R.w={...T(),"app.js":"run()"}}
+  else if(d==5){cm("Ajoute fichier",{"fichier.txt":"v1"});cm("Ajoute ligne",{"fichier.txt":"v1\nv2"});R.w={"fichier.txt":"v1\nv2\nbrouillon"}}
+  else if(d==6){cm("Initialise",{"a.txt":"1"});cm("Ajoute la fonctoin",{"a.txt":"1","fonction.js":"f()"});R.w={...T(),"oubli.txt":"important"}}
+  else if(d==7){let f={};["README","page","style","script","tests"].forEach(n=>{f={...f,[n+".md"]:n};cm("Ajoute "+n,f)});R.w={...f}}
+  else if(d==13){two();cm("Ajoute une mauvaise idée",{...T(),"idee.md":"bug"});R.w={...T()};R.rem="https://github.com/TOI/git-journal.git";R.up.main=1;R.pu.main=H()}
+  else if(d==8||d==15||d==17){two();if(d==17)R.rem="https://github.com/TOI/git-journal.git"}
+  else if(d==9){two();R.br["ma-idee"]=H();R.cur="ma-idee";cm("Ajoute ma idée",{...T(),"idee.md":"x"});R.w={...T()}}
+  else if(d==10){const b=C("Base",{"fichier.txt":"commune\nbase","notes.txt":"a\nbase"},null);R.br.main=b;R.br["autre-branche"]=b;cm("Version main",{"fichier.txt":"commune\nMAIN","notes.txt":"a\nMAIN"});R.cur="autre-branche";cm("Version autre",{"fichier.txt":"commune\nAUTRE","notes.txt":"a\nAUTRE"});R.cur="main";R.w={...T()}}
+  else if(d==11){cm("Initialise",{"journal.md":"a"});R.w={"journal.md":"a\ntravail en cours"}}
+  else if(d==12||d==14){cm("A",{"a.txt":"1"});const a=H();R.br["ma-branche"]=a;cm("B",{"a.txt":"1","b.txt":"2"});cm("C",{"a.txt":"1","b.txt":"2","c.txt":"3"});R.cur="ma-branche";cm("Feature",{"a.txt":"1","f.txt":"F"});R.cur="main";R.w={...T()}}
+  else if(d==16){two();R.up.main=1;R.pu.main=H();R.ra={id:"9f3c2a1",msg:"Modif faite sur GitHub",f:{...T(),"journal.md":J+"\nJour 1\nÉdité sur GitHub"}}}
+  else{two();R.up.main=1;R.pu.main=H();R.w["journal.md"]+="\nNouvelle section";if(d==19){R.ix={"journal.md":R.w["journal.md"]}}}
+}
+function status(){
+  const t=T(),sg=Object.keys(R.ix).filter(n=>R.ix[n]===null?n in t:R.ix[n]!==t[n]),md=Object.keys(t).filter(n=>n in R.w&&!(n in R.ix)&&R.w[n]!==t[n]),un=unt();
+  let o="Sur la branche "+R.cur+(H()?"":"\n\nAucun commit pour l’instant");
+  if(R.mg)o+="\n\nVous avez des chemins non fusionnés.\n  (réglez les conflits puis git add, puis git commit)\n\nChemins non fusionnés :\n"+R.cf.map(n=>"\tles deux modifiés : "+n).join("\n");
+  if(sg.length)o+="\n\nModifications qui seront validées :\n"+sg.map(n=>"\t"+(R.ix[n]===null?"supprimé :   ":n in t?"modifié :     ":"nouveau fichier : ")+n).join("\n");
+  if(md.length)o+="\n\nModifications non indexées pour la validation :\n"+md.map(n=>"\tmodifié :     "+n).join("\n");
+  if(un.length)o+="\n\nFichiers non suivis :\n"+un.map(n=>"\t"+n).join("\n");
+  if(!sg.length&&!md.length&&!un.length&&!R.mg)o+="\n\nrien à valider, la copie de travail est propre";
+  return o}
+function dif(staged,fs){
+  const t=T();let o="";
+  (fs||(staged?Object.keys(R.ix):Object.keys(t).filter(n=>n in R.w&&R.w[n]!==(n in R.ix?R.ix[n]:t[n])))).forEach(n=>{
+    const a=staged?t[n]:(n in R.ix?R.ix[n]:t[n]),b=staged?R.ix[n]:R.w[n];if(a===b)return;
+    const A=(a||"").split("\n"),B=(b||"").split("\n");
+    o+="diff --git a/"+n+" b/"+n+"\n"+A.filter(l=>!B.includes(l)).map(l=>"- "+l).concat(B.filter(l=>!A.includes(l)).map(l=>"+ "+l)).join("\n")+"\n"});
+  return o.trim()}
+function doCommit(m,all,am){
+  if(all)Object.keys(T()).forEach(n=>{if(n in R.w&&R.w[n]!==T()[n])R.ix[n]=R.w[n]});
+  if(R.mg&&R.cf.length)return"error: fusion non terminée : fais git add sur les fichiers en conflit.";
+  const has=Object.keys(R.ix).some(n=>R.ix[n]===null?n in T():R.ix[n]!==T()[n]);
+  if(!has&&!am&&!R.mg)return"error: rien à valider. Prépare d’abord des fichiers avec git add.";
+  const f={...T()};for(const n in R.ix){if(R.ix[n]===null)delete f[n];else f[n]=R.ix[n]}R.ix={};
+  if(am){const o=R.c[H()];m=m||o.msg;R.br[R.cur]=C(m,f,o.p,o.p2);return"["+R.cur+" "+H()+"] "+m}
+  m=m||(R.mg?"Merge branch '"+R.mg+"'":"Message saisi dans l’éditeur");
+  const id=C(m,f,H()||null,R.mg?R.br[R.mg]:undefined);R.br[R.cur]=id;R.mg=null;R.w={...f,...Object.fromEntries(unt().map(n=>[n,R.w[n]]))};
+  return"["+R.cur+" "+id+"] "+m}
+function merge(x){
+  if(x==="origin/main"){if(!R.fe||!R.ra)return"Déjà à jour.";const r=R.ra;R.br[R.cur]=C(r.msg,r.f,H());R.w={...r.f};R.ra=null;R.fe=false;return"Fast-forward\n journal.md | 1 +"}
+  const o=R.br[x];if(!(x in R.br))return"error: "+x+" - n’est pas quelque chose qu’on peut fusionner";
+  const a=anc(H());if(a.has(o))return"Déjà à jour.";
+  if(anc(o).has(H())){const u=unt().map(n=>[n,R.w[n]]);R.br[R.cur]=o;R.w={...T(),...Object.fromEntries(u)};return"Fast-forward"}
+  const b=[...anc(o)].filter(i=>a.has(i)).sort((p,q)=>R.c[q].n-R.c[p].n)[0],B=b?R.c[b].f:{},t=T(),u=R.c[o].f,mf={...t},cf=[];
+  new Set([...Object.keys(t),...Object.keys(u)]).forEach(n=>{if(t[n]!==u[n]){if(t[n]===B[n]){mf[n]=u[n]}else if(u[n]===B[n]){}else cf.push(n)}});
+  if(!cf.length){R.br[R.cur]=C("Merge branch '"+x+"'",mf,H(),o);R.w={...mf};return"Fusion faite par la stratégie 'ort'."}
+  Object.keys(mf).forEach(n=>{if(!cf.includes(n)&&mf[n]!==t[n]){R.ix[n]=mf[n];R.w[n]=mf[n]}});
+  cf.forEach(n=>{R.w[n]="<<<<<<< HEAD\n"+t[n]+"\n=======\n"+u[n]+"\n>>>>>>> "+x});R.mg=x;R.cf=cf;
+  return cf.map(n=>"CONFLIT (contenu) : Conflit de fusion dans "+n).join("\n")+"\nÉchec automatique de la fusion ; réglez les conflits puis validez le résultat."}
+function rebase(x){
+  if(!(x in R.br))return"fatal: upstream invalide '"+x+"'";
+  const a=anc(R.br[x]);if(anc(H()).has(R.br[x]))return"La branche courante est à jour.";
+  const l=[];let i=H();while(i&&!a.has(i)){l.unshift(R.c[i]);i=R.c[i].p}
+  let tip=R.br[x];l.forEach(o=>{const pf=(R.c[o.p]||{}).f||{},f={...R.c[tip].f};Object.keys(o.f).forEach(n=>{if(o.f[n]!==pf[n])f[n]=o.f[n]});tip=C(o.msg,f,tip)});
+  const u=unt().map(n=>[n,R.w[n]]);R.br[R.cur]=tip;R.w={...T(),...Object.fromEntries(u)};return"Rebasage et mise à jour de refs/heads/"+R.cur+" réussis."}
+function log(a){
+  const one=a.includes("--oneline"),g=a.includes("--graph");
+  if(a.some(z=>z.includes("origin/main")))return R.fe&&R.ra?R.ra.id+" "+R.ra.msg:"";
+  const ids=[...new Set(Object.values(R.br).filter(b=>a.includes("--all")?b:b===H()).flatMap(b=>[...anc(b)]))].sort((p,q)=>R.c[q].n-R.c[p].n);
+  if(!ids.length)return"fatal: la branche courante '"+R.cur+"' ne contient aucun commit";
+  return ids.map(i=>{const c=R.c[i],tg=Object.keys(R.br).filter(b=>R.br[b]===i).map(b=>b===R.cur?"HEAD -> "+b:b),h=tg.length?" ("+tg.join(", ")+")":"",gr=g?(c.p2?"*   ":"* "):"";return one?gr+c.id+h+" "+c.msg:gr+"commit "+c.id+h+"\nAuteur : Toi\n\n    "+c.msg+"\n"}).join("\n")}
+function run(line){
+  const tk=(line.match(/"[^"]*"|\S+/g)||[]).map(t=>t.replace(/^"|"$/g,"")),[c,s,...a]=tk,fl=a.filter(x=>x[0]!=="-"),f0=fl[0];
+  if(c==="ls")return Object.keys(R.w).join("  ");
+  if(c==="cat")return s&&s.includes("id_ed25519.pub")?"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIexemple toi@mail.com":s in R.w?R.w[s]:"cat: "+s+": Aucun fichier";
+  if(c==="echo"){const i=tk.indexOf(">>");if(i<0)return tk.slice(1).join(" ");const n=tk[i+1];R.w[n]=(n in R.w?R.w[n]+"\n":"")+tk.slice(1,i).join(" ");return""}
+  if(c==="ssh-keygen")return"Generating public/private ed25519 key pair.\nYour identification has been saved in ~/.ssh/id_ed25519\nYour public key has been saved in ~/.ssh/id_ed25519.pub";
+  if(c==="ssh")return"Hi TOI! You've successfully authenticated, but GitHub does not provide shell access.";
+  if(c!=="git")return"error: « "+c+" » n’est pas géré par ce simulateur.";
+  if(s==="config")return"";
+  if(s==="clone")return"Clonage dans 'git-journal'...\ndone.";
+  if(s==="init"){if(R.ini)return"Dépôt Git existant réinitialisé";R.ini=true;return"Dépôt Git vide initialisé dans .git/"}
+  if(!R.ini)return"fatal: ceci n’est pas un dépôt git. Lance d’abord git init.";
+  switch(s){
+  case"status":return status();
+  case"add":{let w="";const ns=f0==="."?Object.keys(R.w).filter(n=>!ign(n)&&R.w[n]!==(R.ix[n]!==undefined?R.ix[n]:T()[n])):fl;for(const n of ns){if(!(n in R.w))return"fatal: pathspec '"+n+"' ne correspond à aucun fichier";R.ix[n]=R.w[n];if(/^(<<<<<<<|=======|>>>>>>>)/m.test(R.w[n]))w="attention : "+n+" contient encore des marqueurs de conflit (<<<<<<<, =======, >>>>>>>).";R.cf=R.cf.filter(z=>z!==n)}return w}
+  case"commit":{const i=a.findIndex(x=>x==="-m"||x==="-am"),m=i>=0?a[i+1]:null;return doCommit(m,a.includes("-am"),a.includes("--amend"))}
+  case"log":return log(a);
+  case"diff":return dif(a.includes("--staged"))||"";
+  case"show":{const o=R.c[H()];if(!o)return"fatal: aucun commit";const pf=(R.c[o.p]||{}).f||{};return"commit "+o.id+"\n\n    "+o.msg+"\n\n"+Object.keys(o.f).filter(n=>o.f[n]!==pf[n]).map(n=>"diff --git a/"+n+" b/"+n+"\n"+o.f[n].split("\n").filter(l=>!(pf[n]||"").split("\n").includes(l)).map(l=>"+ "+l).join("\n")).join("\n")}
+  case"restore":if(a.includes("--staged")){fl.forEach(n=>delete R.ix[n]);return""}for(const n of fl){if(!(n in T())&&!(n in R.ix))return"error: le chemin '"+n+"' ne correspond à aucun fichier connu de git";R.w[n]=n in R.ix?R.ix[n]:T()[n]}return"";
+  case"reset":{const o=R.c[H()];if(!a.includes("--soft")||!o||!o.p)return"error: essaie git reset --soft HEAD~1 (au moins 2 commits requis)";const pf=R.c[o.p].f;Object.keys(o.f).forEach(n=>{if(o.f[n]!==pf[n])R.ix[n]=o.f[n]});R.br[R.cur]=o.p;return""}
+  case"rm":if(a.includes("--cached")){R.ix[f0]=null;return"rm '"+f0+"'"}return"error: utilise git rm --cached <fichier>";
+  case"branch":{if(a.includes("-d")){if(f0===R.cur)return"error: impossible de supprimer la branche courante";if(!(f0 in R.br))return"error: branche '"+f0+"' introuvable";if(!anc(H()).has(R.br[f0]))return"error: la branche '"+f0+"' n’est pas complètement fusionnée";const h=R.br[f0];delete R.br[f0];return"Branche "+f0+" supprimée (précédemment "+h+")"}
+    if(!f0||a.includes("--list"))return Object.keys(R.br).map(b=>(b===R.cur?"* ":"  ")+b).join("\n");R.br[f0]=H();return""}
+  case"switch":{if(a.includes("-c")){if(f0 in R.br)return"fatal: la branche '"+f0+"' existe déjà";R.br[f0]=H();R.cur=f0;return"Basculement sur la nouvelle branche '"+f0+"'"}
+    if(!(f0 in R.br))return"fatal: référence invalide : "+f0;if(Object.keys(R.ix).length||Object.keys(T()).some(n=>n in R.w&&R.w[n]!==T()[n]))return"error: tes modifications seraient écrasées. Commite-les ou mets-les de côté avec git stash.";
+    const u=unt().map(n=>[n,R.w[n]]);R.cur=f0;R.w={...T(),...Object.fromEntries(u)};return"Basculement sur la branche '"+f0+"'"}
+  case"revert":{const o=R.c[H()];if(!o)return"fatal: aucun commit";const pf=(R.c[o.p]||{}).f||{},f={...T()};Object.keys({...o.f,...pf}).forEach(n=>{if(o.f[n]!==pf[n]){if(n in pf)f[n]=pf[n];else delete f[n]}});const id=C('Revert "'+o.msg+'"',f,H());R.br[R.cur]=id;R.w={...f};return"["+R.cur+" "+id+'] Revert "'+o.msg+'"'}
+  case"reflog":return Object.values(R.c).sort((p,q)=>q.n-p.n).map((c,i)=>c.id+" HEAD@{"+i+"}: commit: "+c.msg).join("\n");
+  case"merge":return merge(f0);
+  case"rebase":return rebase(f0);
+  case"stash":{if(f0==="list")return R.stash.map((z,i)=>"stash@{"+i+"}: WIP on "+z.b+": "+z.h).join("\n");
+    if(f0==="pop"){const z=R.stash.pop();if(!z)return"error: aucune entrée de remisage";Object.assign(R.w,z.w);return"Modifications restaurées (entrée supprimée de la liste)"}
+    const ch=Object.keys(T()).filter(n=>n in R.w&&R.w[n]!==T()[n]);if(!ch.length)return"Aucune modification locale à sauvegarder";
+    const w={};ch.forEach(n=>{w[n]=R.w[n];R.w[n]=T()[n]});R.ix={};R.stash.push({w,b:R.cur,h:H()+" "+R.c[H()].msg});return"Répertoire de travail sauvegardé dans WIP on "+R.cur}
+  case"remote":if(f0==="add"||f0==="set-url"){R.rem=fl[fl.length-1];return""}return R.rem?"origin":"";
+  case"push":{if(!R.rem)return"fatal: aucun dépôt distant. Utilise git remote add origin <url>";const b=a.includes("-u")?fl[fl.length-1]:R.cur;
+    if(!a.includes("-u")&&!R.up[R.cur])return"fatal: pas de branche amont. Utilise git push -u origin "+R.cur;if(R.pu[b]===H())return"Everything up-to-date";
+    const nw=!(b in R.pu);R.pu[b]=H();R.up[b]=1;return"To "+R.rem+"\n"+(nw?" * [new branch]      ":"   "+H()+"  ")+b+" -> "+b+(a.includes("-u")?"\nBranche '"+b+"' configurée pour suivre 'origin/"+b+"'.":"")}
+  case"fetch":if(!R.rem)return"fatal: aucun dépôt distant";if(R.ra){R.fe=true;return"From "+R.rem+"\n   "+H()+".."+R.ra.id+"  main -> origin/main"}return"";
+  case"pull":if(!R.rem)return"fatal: aucun dépôt distant";if(R.ra){R.fe=true;return merge("origin/main")}return"Déjà à jour.";
+  }
+  return"error: git "+s+" n’est pas géré par ce simulateur. Essaie-le dans ton vrai terminal."}
+const KEYF=l=>{const t=(l.replace(/\s+#.*$/,"").match(/"[^"]*"|\S+/g)||[]).map(x=>x[0]==='"'?'"…"':x),k=t.slice(0,2);if(t[1]==="remote"||t[1]==="stash")k.push(t[2]);return k.concat(t.slice(2).filter(x=>x[0]==="-").sort()).join(" ")};
+function steps(d){const o=[];ALL[d-1][2].split("\n").forEach(l=>{const c=l.replace(/\s+#.*$/,"").trim();if(!c)return;if(c[0]==="#")return;o.push({c,k:KEYF(c),ok:false})});return o}
+function term(d){
+  if(d===20)return;const P=$("panel");
+  let S=SIM[d];if(!S){seed(d);S=SIM[d]={R,q:SEQ,out:[["Terminal fictif, sans aucun risque. Tape les commandes de la leçon (help pour l’aide).","ok"]],st:steps(d)}}
+  const h=el("h3",0,"Terminal d’entraînement"),w=el("div","term"),hd=el("div","th"),o=el("div","tout"),row=el("label","tin"),inp=el("input"),ms=el("div","miss");
+  hd.append(el("span",0,"bash · dépôt fictif"));
+  inp.type="text";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.setAttribute("aria-label","Commande");row.append(el("span",0,"$"),inp);
+  w.append(hd,o,row);o.setAttribute("role","log");
+  const ro=()=>{o.innerHTML="";S.out.forEach(([t,c])=>t.split("\n").forEach(l=>o.append(el("div",c||(/^\+ /.test(l)?"ad":/^- /.test(l)?"de":""),l||" "))));o.scrollTop=o.scrollHeight},
+  rc=()=>{ms.innerHTML="";S.st.forEach(z=>ms.append(el("span","chip"+(z.ok?" on":""),(z.ok?"✓ ":"")+z.c)))};
+  inp.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=inp.value.trim();if(!v)return;inp.value="";R=S.R;SEQ=S.q;
+    let r="";if(v==="clear")S.out=[];else{S.out.push(["$ "+v,"pr"]);
+      if(v==="help")r="Gérés : git init, status, add, commit, log, diff, show, restore, reset, revert, reflog, rm, branch, switch, merge, stash, rebase, remote, push, pull, fetch + nano, echo, ls, cat, clear.";
+      else{const m=v.match(ISED);if(m){if(!(m[1] in S.R.w))r="error: "+m[1]+" : fichier introuvable";else{edit(S,m[1],ro,rc);r="Éditeur ouvert pour "+m[1]+" (fenêtre sous le terminal)."}}else{try{r=run(v)}catch(x){r="error: le simulateur a planté sur cette commande"}}}
+      if(r)S.out.push([r,/^(fatal|error)/.test(r)?"er":""]);
+      const z=S.st.find(x=>!x.ok&&x.k===KEYF(v));if(z&&!ISED.test(v)&&!/^(fatal|error)/.test(r))z.ok=true;
+      if(S.st.every(x=>x.ok)&&!S.fin){S.fin=1;S.out.push(["✔ Mission accomplie ! Tu peux valider ce jour.","ok"])}}
+    S.q=SEQ;ro();rc();gate()});
+  const ac=el("div","act"),hi=el("button","btn o","Indice");hi.type="button";
+  hi.onclick=()=>{const z=S.st.find(x=>!x.ok);S.out.push([z?"Indice : commence par « "+z.c.split(" ").slice(0,2).join(" ")+" … »":"Tout est fait : valide ce jour.","er"]);ro()};
+  
+  ac.style.marginTop="10px";ac.append(hi);P.append(h,w,ms,ac);ro();rc()}
+const ULK=n=>{for(let i=1;i<n;i++)if(!st[i])return false;return true},FU=()=>{for(let i=1;i<=21;i++)if(!st[i])return i};
+let VB,CK,GT;const PRF={},ISED=/^(?:nano|vim|vi|code|edit)\s+(\S+)$/;
+function gate(){const d=cur;if(!VB||st[d])return;const S=SIM[d],mo=d===20||!!(S&&S.st.every(x=>x.ok)),pr=!!PRF[d];VB.disabled=!(mo&&pr);if(GT)GT.textContent=mo&&pr?"":"Pour valider : "+(mo?"":"termine la mission du terminal")+(!mo&&!pr?" et ":"")+(pr?"":"coche la preuve")+"."}
+function edit(S,f,ro,rc){const old=document.querySelector(".ed");if(old)old.remove();
+  const bx=el("div","ed"),ta=el("textarea"),ac=el("div","act"),b1=el("button","btn","Enregistrer"),b2=el("button","btn o","Annuler");
+  ta.value=S.R.w[f];ta.rows=7;ta.spellcheck=false;ta.setAttribute("aria-label","Contenu de "+f);b1.type=b2.type="button";ac.append(b1,b2);
+  bx.append(el("p",0,"Éditeur (nano fictif) : "+f+". Supprime les lignes <<<<<<<, ======= et >>>>>>> et garde la version voulue."),ta,ac);
+  b1.onclick=()=>{S.R.w[f]=ta.value;const bad=/^(<<<<<<<|=======|>>>>>>>)/m.test(ta.value);S.out.push(["Fichier "+f+" enregistré."+(bad?" Attention : il reste des marqueurs de conflit.":""),bad?"er":"ok"]);
+    if(!bad){const z=S.st.find(x=>!x.ok&&x.k==="nano "+f);if(z)z.ok=true}
+    if(S.st.every(x=>x.ok)&&!S.fin){S.fin=1;S.out.push(["✔ Mission accomplie ! Tu peux valider ce jour.","ok"])}bx.remove();ro();rc();gate()};
+  b2.onclick=()=>bx.remove();$("panel").querySelector(".term").after(bx)}
+function zones(){const P=$("panel"),g=el("div","zn");
+  [["Dossier de travail","Tes fichiers, tels que tu les modifies."],["git add"],["Zone de préparation","Ce qui partira dans le prochain commit."],["git commit"],["Dépôt","L’historique : une suite de photos du projet."]].forEach((z,i)=>{if(i%2)g.append(el("div","za",z[0]));else{const b=el("div","zb");b.append(el("b",0,z[0]),el("span",0,z[1]));g.append(b)}});
+  P.append(el("h3",0,"Le modèle mental : 3 zones"),g,el("p","zt","Pour revenir en arrière : git restore --staged ramène un fichier de la préparation vers le dossier de travail, et git restore annule tes modifications. Pour partager : git push envoie le dépôt vers GitHub."),el("p","zt","Un commit est une photo complète du projet à un instant. Une branche n’est qu’une étiquette qui pointe vers un commit. HEAD indique où tu te trouves."))}
+$("ics").onclick=()=>{const t=($("rt").value||"20:00").split(":"),d=new Date(),q=n=>String(n).padStart(2,"0"),ds=""+d.getFullYear()+q(d.getMonth()+1)+q(d.getDate())+"T"+q(t[0])+q(t[1])+"00",u=location.href.split("#")[0];
+  dl("rappel-challenge-git.ics",["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//21jours21commits//FR","BEGIN:VEVENT","UID:git21-"+Date.now()+"@challenge","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+ds,"DURATION:PT20M","RRULE:FREQ=DAILY;COUNT=21","SUMMARY:Challenge Git : 1 commit aujourd’hui","DESCRIPTION:20 minutes et 1 commit poussé. "+u,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Challenge Git","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"),"text/calendar");
+  $("rmsg").textContent="Fichier téléchargé : ouvre-le pour l’ajouter à ton calendrier (rappel chaque jour pendant 21 jours)."};
+$("shr").onclick=async()=>{let g="";for(let i=1;i<=21;i++){g+=st[i]?"🟩":"⬜";if(i%7===0)g+="\n"}
+  const tx="Challenge Git : "+Object.keys(st).length+"/21 jours validés, série de "+streak()+" jour(s) !\n"+g+location.href.split("#")[0];
+  try{if(navigator.share){await navigator.share({text:tx});return}await navigator.clipboard.writeText(tx);$("rmsg").textContent="Texte copié : colle-le où tu veux."}catch(e){$("rmsg").textContent="Partage annulé ou impossible."}};
+for(let i=1;i<=21;i++){if(!st[i]){cur=i;break}}
+grid();panel();
+</script>
+</body>
+</html>
